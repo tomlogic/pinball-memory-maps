@@ -3,7 +3,7 @@
     "Compiled by Francis De Brabandere.",
     "Generic map valid for all Williams System 7 games.",
     "Game-specific audits/adjustments vary from game to game.",
-    "Rat Race (Williams 1983) not tested.",
+    "Not valid for HyperBall (see hypbl_l6.map.json) or Rat Race, which needs its own platform file.",
     "Thunderball (Williams 1982) not tested.",
     "Varkon (Williams 1982) not tested.",
     "2025-04 v0.2: Tom Collins updated with information from Jess Askey",
@@ -12,7 +12,7 @@
   ],
   "_fileformat": 0.8,
   "_metadata": {
-    "version": 5,
+    "version": 6,
     "copyright": [
       "Copyright (C) 2024 by Francis De Brabandere <francisdb@gmail.com>",
       "Copyright (C) 2025 by Tom Collins <tom@scorbit.io>"
@@ -21,8 +21,6 @@
     "platform": "williams-system7-12K",
     "roms": [
       "dfndr_l4",
-      "hypbl_l6",
-      "ratrc_l1",
       "strlt_l1",
       "thund_p2",
       "thund_p3"
