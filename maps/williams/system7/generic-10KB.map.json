@@ -78,7 +78,7 @@
       "encoding": "int"
     },
     "game_over": {
-      "_notes": "0 in play, 1 or 2 in attract; fpwr2_l2 also writes 0xFF during each end-of-ball bonus count; csmic_l1 writes 0xFF at game start and during a restart, and is 0x19 after a game",
+      "_notes": "0 in play, 1 or 2 in attract; fpwr2_l2 also writes 0xFF during each end-of-ball bonus count; csmic_l1 writes 0xFF at game start and during a restart, and is 0x19 after a game; vrkon_l1 is 0x09 or 0x49 after a game; jst_l2 is 1 while the end-of-game bonus is added, then 2",
       "label": "Game Over",
       "start": "0xC9",
       "mask": "0x03",
