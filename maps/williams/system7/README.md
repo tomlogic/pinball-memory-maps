@@ -2,7 +2,7 @@
 
 ## Game Status
 
-The byte at 0xC9 holds the game status:
+The byte at 0xC9 holds the game status (except on Rat Race, see Memory):
 
 | value | when |
 |---|---|
@@ -29,8 +29,9 @@ through complete games:
 | `lsrcu_l2` | lsrcu_l2 | never | 2 | one rise per game | same |
 
 The masked rule gives the right answer on all five.  The 12KB generic map
-and `lsrcu_l2` still use `bool`: it was correct on the one ROM measured for
-each.  The other ROMs of both generic maps were not measured.
+and `lsrcu_l2` still use `bool`: it was correct on `strlt_l1` and
+`lsrcu_l2`, but the 12KB map does not work for Rat Race (see Memory).  The
+other ROMs of both generic maps were not measured.
 
 evilwraith confirmed the `fpwr2_l2`, `pharo_l2` and `jngld_l2` rows on a
 cabinet (see the pull request for this change).  On Pharaoh, 0x58 counts
@@ -41,10 +42,16 @@ A restart (Start pressed during a game) does not raise `game_over` on any
 of the five.  Star Light can show 1 for about four seconds at the end of a
 game before settling on 2.
 
-## Banked RAM
+## Memory
 
-The platform files describe CPU addresses 0x0000-0x00FF as a bank onto the
-first 256 bytes of RAM at 0x1000.  `game_state` uses the 0x00xx addresses.
-A reader that takes bytes from a flat copy of the CPU address space,
-without following the bank, sees zeros there for the whole session.  The
-same bytes are at 0x1000 plus the address.
+System 7 games have 1KB of working memory (RAM) from 0x1000 to 0x13FF.  The
+ROM/CPU can access the first 256 bytes of that memory via the "zero page",
+using 8-bit addresses of 0x00 to 0xFF.  NVRAM is 4-bit memory from 0x100 to
+0x1FF.
+
+Rat Race (`ratrc_l1`) is an exception.  In PinMAME it has RAM from 0x0000 to
+0x06FF with no bank, and 8-bit NVRAM from 0x0700 to 0x07FF.  Its game status
+is at 0xC8 (1 after power-on, 0 during a game, 2 after a game), and its
+credits are one BCD byte at 0x0738.  0xC9 is 0xFF while the ball timer runs
+and stays 0xFF after the game ends, so `game_over` in the 12KB generic map
+is wrong for this game.
