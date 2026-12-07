@@ -618,7 +618,7 @@
 * [House of Diamonds][5241f] _hod_
 * [Hurricane (D-2 LED Ghost Fix)][194c6] _hurr_d2_
 * [Hurricane (L-2)][194c6] _hurr_l2_
-* [HyperBall (L-6 MOD High score save)][cb385] _hypbl_l6_
+* [HyperBall (L-6 MOD High score save)][f8db6] _hypbl_l6_
 * [ID4: Independence Day (2.01 French)][8e457] _id4_201f_
 * [ID4: Independence Day (2.01)][8e457] _id4_201_
 * [ID4: Independence Day (2.02 French)][8e457] _id4f_
@@ -1014,7 +1014,6 @@
 * [Radical! (L-1)][cd8d3] _radcl_l1_
 * [Rally][797e4] _rally_
 * [Rapid Fire][145d8] _rapidfir_
-* [Rat Race (L-1)][cb385] _ratrc_l1_
 * [Raven][85b06] _raven_
 * [Raven (Free Play)][85b06] _ravenfp_
 * [Raven (German Free Play)][85b06] _ravengfp_
@@ -2059,6 +2058,7 @@
 [f627b]: maps/gottlieb/system3/wipeout.map.json
 [f64d8]: maps/gottlieb/system80b/80b-8digit-C-12KB.map.json
 [f8286]: maps/williams/wpc/sttng_p4.map.json
+[f8db6]: maps/williams/system7/hypbl_l6.map.json
 [f8e34]: maps/bally/as-2518-35/frontier-freeplay.map.json
 [f915c]: maps/sega/whitestar/xfiles.map.json
 [f9adc]: maps/gottlieb/system3/cueball.map.json
