@@ -1,0 +1,2268 @@
+{
+  "_notes": [
+    "Every field is read from the game program's own tables through its symbols; see",
+    "README.md in this directory. Addresses are the running program's memory, not",
+    "offsets into the .nv file.",
+    "From the program only: not yet checked against a running game."
+  ],
+  "_fileformat": 0.9,
+  "_metadata": {
+    "version": 1,
+    "license": "Open Data Commons Open Database License (ODbL) v1.0",
+    "platform": "stern-spike1",
+    "roms": [
+      "pabst_102"
+    ],
+    "validation": {
+      "checksum": [
+        {
+          "_notes": "145 adjustment records, 8 bytes apart: 4-byte LE value, then ~sum8 of it. Record {#} is adjustment ID 146 - {#} (the records run down from ID 1).",
+          "label": "Adjustment record {#} (checksum)",
+          "start": "0x002156E0",
+          "length": 5,
+          "complement": true,
+          "repeat": {
+            "count": 145,
+            "step": 8
+          }
+        },
+        {
+          "_notes": "104 audit records, 16 bytes apart: total, in-game, recent (4 bytes each), ~sum16 of those 12 bytes. Record {#} is audit ID 105 - {#}.",
+          "label": "Audit record {#} (checksum)",
+          "start": "0x00215B70",
+          "length": 14,
+          "bits": 16,
+          "complement": true,
+          "repeat": {
+            "count": 104,
+            "step": 16
+          }
+        },
+        {
+          "_notes": "High-score and champion records, 32 bytes apart: initials at +0, score (u32) at +0x18, ~sum16 of the first 0x1C bytes at +0x1C.",
+          "label": "High score record {#} (checksum)",
+          "start": "0x0021621C",
+          "length": 30,
+          "bits": 16,
+          "complement": true,
+          "repeat": {
+            "count": 5,
+            "step": 32
+          }
+        }
+      ]
+    },
+    "values": {
+      "no_yes": [
+        "NO",
+        "YES"
+      ],
+      "credit_ticket_token": [
+        "CREDIT",
+        "TICKET",
+        "TOKEN"
+      ]
+    }
+  },
+  "game_state": {
+    "player_count": {
+      "label": "Player Count",
+      "start": "0x00221EDC",
+      "encoding": "int",
+      "length": 1
+    },
+    "current_player": {
+      "label": "Player",
+      "start": "0x001C8D54",
+      "encoding": "int",
+      "length": 1
+    },
+    "current_ball": {
+      "label": "Ball",
+      "start": "0x001C8D55",
+      "encoding": "int",
+      "length": 1
+    },
+    "credits": {
+      "label": "Credits",
+      "start": "0x00216204",
+      "encoding": "int",
+      "length": 1
+    },
+    "game_over": {
+      "label": "Game Over",
+      "start": "0x00218E34",
+      "encoding": "bool",
+      "length": 1,
+      "mask": "0x10"
+    },
+    "free_play": {
+      "label": "Free Play",
+      "start": "0x00215938",
+      "encoding": "bool",
+      "length": 4
+    },
+    "ball_count": {
+      "label": "Balls Per Game",
+      "start": "0x00215960",
+      "encoding": "int",
+      "length": 4
+    },
+    "max_credits": {
+      "label": "Maximum Credits",
+      "start": "0x00215940",
+      "encoding": "int",
+      "length": 4
+    },
+    "scores": [
+      {
+        "label": "Player 1",
+        "start": "0x00222480",
+        "encoding": "int",
+        "length": 4
+      },
+      {
+        "label": "Player 2",
+        "start": "0x00222484",
+        "encoding": "int",
+        "length": 4
+      },
+      {
+        "label": "Player 3",
+        "start": "0x00222488",
+        "encoding": "int",
+        "length": 4
+      },
+      {
+        "label": "Player 4",
+        "start": "0x0022248C",
+        "encoding": "int",
+        "length": 4
+      }
+    ]
+  },
+  "high_scores": [
+    {
+      "label": "Grand Champion",
+      "initials": {
+        "start": "0x0021629C",
+        "encoding": "ch",
+        "length": 3,
+        "null": "terminate"
+      },
+      "score": {
+        "start": "0x002162B4",
+        "encoding": "int",
+        "length": 4
+      }
+    },
+    {
+      "label": "High Score #1",
+      "initials": {
+        "start": "0x0021627C",
+        "encoding": "ch",
+        "length": 3,
+        "null": "terminate"
+      },
+      "score": {
+        "start": "0x00216294",
+        "encoding": "int",
+        "length": 4
+      }
+    },
+    {
+      "label": "High Score #2",
+      "initials": {
+        "start": "0x0021625C",
+        "encoding": "ch",
+        "length": 3,
+        "null": "terminate"
+      },
+      "score": {
+        "start": "0x00216274",
+        "encoding": "int",
+        "length": 4
+      }
+    },
+    {
+      "label": "High Score #3",
+      "initials": {
+        "start": "0x0021623C",
+        "encoding": "ch",
+        "length": 3,
+        "null": "terminate"
+      },
+      "score": {
+        "start": "0x00216254",
+        "encoding": "int",
+        "length": 4
+      }
+    },
+    {
+      "label": "High Score #4",
+      "initials": {
+        "start": "0x0021621C",
+        "encoding": "ch",
+        "length": 3,
+        "null": "terminate"
+      },
+      "score": {
+        "start": "0x00216234",
+        "encoding": "int",
+        "length": 4
+      }
+    }
+  ],
+  "mode_champions": [],
+  "adjustments": {
+    "Standard Adjustments": {
+      "01": {
+        "label": "Replay Type",
+        "start": "0x00215A00",
+        "encoding": "int",
+        "length": 4,
+        "min": 1,
+        "max": 1,
+        "default": 1,
+        "special_values": {
+          "1": "FIXED"
+        }
+      },
+      "02": {
+        "label": "Replay Percentage",
+        "start": "0x002159F8",
+        "encoding": "int",
+        "length": 4,
+        "min": 1,
+        "max": 50,
+        "default": 10,
+        "suffix": "%"
+      },
+      "03": {
+        "label": "Replay Award",
+        "start": "0x002159F0",
+        "encoding": "enum",
+        "values": [
+          "CREDIT",
+          "TICKET",
+          "TOKEN",
+          "EXTRA BALL"
+        ],
+        "default": 0
+      },
+      "04": {
+        "label": "Replay Levels",
+        "start": "0x002159E8",
+        "encoding": "int",
+        "length": 4,
+        "min": 1,
+        "max": 4,
+        "default": 1
+      },
+      "05": {
+        "label": "Auto Replay Start",
+        "start": "0x002159E0",
+        "encoding": "int",
+        "length": 4,
+        "min": 5000000,
+        "max": 150000000,
+        "default": 20000000,
+        "multiple_of": 1000000
+      },
+      "06": {
+        "label": "Dynamic Replay Start",
+        "start": "0x002159D8",
+        "encoding": "int",
+        "length": 4,
+        "min": 5000000,
+        "max": 150000000,
+        "default": 60000000,
+        "multiple_of": 1000000
+      },
+      "07": {
+        "label": "Replay Level #1",
+        "start": "0x002159D0",
+        "encoding": "int",
+        "length": 4,
+        "min": 1000,
+        "max": 10000,
+        "default": 3000,
+        "multiple_of": 100
+      },
+      "08": {
+        "label": "Replay Level #2",
+        "start": "0x002159C8",
+        "encoding": "int",
+        "length": 4,
+        "min": 1200,
+        "max": 20000,
+        "default": 5000,
+        "multiple_of": 100
+      },
+      "09": {
+        "label": "Replay Level #3",
+        "start": "0x002159C0",
+        "encoding": "int",
+        "length": 4,
+        "min": 1400,
+        "max": 30000,
+        "default": 7000,
+        "multiple_of": 100
+      },
+      "10": {
+        "label": "Replay Level #4",
+        "start": "0x002159B8",
+        "encoding": "int",
+        "length": 4,
+        "min": 1600,
+        "max": 40000,
+        "default": 9000,
+        "multiple_of": 100
+      },
+      "11": {
+        "label": "Replay Boost",
+        "start": "0x002159B0",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "12": {
+        "label": "Special Limit",
+        "start": "0x002159A8",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 6,
+        "default": 1,
+        "special_values": {
+          "0": "NO SPECIALS",
+          "6": "UNLIMITED"
+        }
+      },
+      "13": {
+        "label": "Special Percentage",
+        "start": "0x00215998",
+        "encoding": "int",
+        "length": 4,
+        "min": 1,
+        "max": 50,
+        "default": 10,
+        "suffix": "%"
+      },
+      "14": {
+        "label": "Special Award",
+        "start": "0x002159A0",
+        "encoding": "enum",
+        "values": [
+          "CREDIT",
+          "TICKET",
+          "TOKEN",
+          "POINTS",
+          "EXTRA BALL"
+        ],
+        "default": 0
+      },
+      "15": {
+        "label": "Free Game Limit",
+        "start": "0x00215990",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "special_values": {
+          "0": "NO FREE GAMES",
+          "10": "UNLIMITED"
+        }
+      },
+      "16": {
+        "label": "Extra Ball Limit",
+        "start": "0x00215988",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 10,
+        "default": 5,
+        "special_values": {
+          "0": "NO EXTRA BALLS",
+          "10": "UNLIMITED"
+        }
+      },
+      "17": {
+        "label": "Extra Ball Percentage",
+        "start": "0x00215980",
+        "encoding": "int",
+        "length": 4,
+        "min": 1,
+        "max": 50,
+        "default": 25,
+        "suffix": "%"
+      },
+      "18": {
+        "label": "Game Pricing",
+        "start": "0x00215978",
+        "encoding": "enum",
+        "values": [
+          "AUSTRALIA 1",
+          "AUSTRALIA 2",
+          "AUSTRALIA 3",
+          "AUSTRALIA 4",
+          "AUSTRALIA 5",
+          "CANADA 1",
+          "CANADA 2",
+          "CHINA 1",
+          "CHINA 2",
+          "CROATIA",
+          "DENMARK 1",
+          "DENMARK 2",
+          "EURO 1",
+          "EURO 2",
+          "EURO 3",
+          "EURO 4",
+          "EURO 5",
+          "EURO 6",
+          "EURO 7",
+          "EURO 8",
+          "EURO 9",
+          "JAPAN 1",
+          "JAPAN 2",
+          "JAPAN 3",
+          "LITHUANIA",
+          "MIDDLE EAST",
+          "NEW ZEALAND 1",
+          "NEW ZEALAND 2",
+          "NEW ZEALAND 3",
+          "NORWAY 1",
+          "NORWAY 2",
+          "NORWAY 3",
+          "NORWAY 4",
+          "RUSSIA",
+          "SOUTH AFRICA 1",
+          "SOUTH AFRICA 2",
+          "SWEDEN 1",
+          "SWEDEN 2",
+          "SWEDEN 3",
+          "SWITZERLAND 1",
+          "SWITZERLAND 2",
+          "TAIWAN",
+          "UK 1",
+          "UK 2",
+          "UK 3",
+          "UK 4",
+          "UK 5",
+          "USA 1",
+          "USA 2",
+          "USA 3",
+          "USA 5",
+          "USA 7",
+          "USA 8",
+          "USA 9",
+          "USA 10",
+          "USA 11",
+          "USA 12",
+          "USA 13",
+          "CUSTOM"
+        ],
+        "default": 54
+      },
+      "19": {
+        "label": "Match Percentage",
+        "start": "0x00215968",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 11,
+        "default": 9,
+        "special_values": {
+          "11": "OFF"
+        },
+        "suffix": "%"
+      },
+      "20": {
+        "label": "Match Award",
+        "start": "0x00215970",
+        "encoding": "enum",
+        "values": "credit_ticket_token",
+        "default": 0
+      },
+      "21": {
+        "label": "Balls Per Game",
+        "start": "0x00215960",
+        "encoding": "int",
+        "length": 4,
+        "min": 1,
+        "max": 10,
+        "default": 3
+      },
+      "22": {
+        "label": "Max Players Per Game",
+        "start": "0x00215958",
+        "encoding": "int",
+        "length": 4,
+        "min": 1,
+        "max": 4,
+        "default": 4
+      },
+      "23": {
+        "label": "Tilt Warnings",
+        "start": "0x00215950",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 3,
+        "default": 2
+      },
+      "24": {
+        "label": "Tilt Debounce",
+        "start": "0x00215948",
+        "encoding": "int",
+        "length": 4,
+        "min": 750,
+        "max": 1500,
+        "default": 1000,
+        "multiple_of": 50
+      },
+      "25": {
+        "label": "Credit Limit",
+        "start": "0x00215940",
+        "encoding": "int",
+        "length": 4,
+        "min": 4,
+        "max": 19,
+        "default": 19
+      },
+      "26": {
+        "label": "Allow High Scores",
+        "start": "0x00215878",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "27": {
+        "label": "High Score Award",
+        "start": "0x00215848",
+        "encoding": "enum",
+        "values": "credit_ticket_token",
+        "default": 0
+      },
+      "28": {
+        "label": "Grand Champion Awards",
+        "start": "0x00215840",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 5,
+        "default": 1
+      },
+      "29": {
+        "label": "High Score #1 Awards",
+        "start": "0x00215838",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 3,
+        "default": 1
+      },
+      "30": {
+        "label": "High Score #2 Awards",
+        "start": "0x00215830",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 2,
+        "default": 0
+      },
+      "31": {
+        "label": "High Score #3 Awards",
+        "start": "0x00215828",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 1,
+        "default": 0
+      },
+      "32": {
+        "label": "High Score #4 Awards",
+        "start": "0x00215820",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 1,
+        "default": 0
+      },
+      "33": {
+        "label": "Grand Champion Score",
+        "start": "0x00215870",
+        "encoding": "int",
+        "length": 4,
+        "min": 500,
+        "max": 50000,
+        "default": 2000,
+        "multiple_of": 100
+      },
+      "34": {
+        "label": "High Score #1",
+        "start": "0x00215868",
+        "encoding": "int",
+        "length": 4,
+        "min": 400,
+        "max": 40000,
+        "default": 1800,
+        "multiple_of": 100
+      },
+      "35": {
+        "label": "High Score #2",
+        "start": "0x00215860",
+        "encoding": "int",
+        "length": 4,
+        "min": 300,
+        "max": 30000,
+        "default": 1600,
+        "multiple_of": 100
+      },
+      "36": {
+        "label": "High Score #3",
+        "start": "0x00215858",
+        "encoding": "int",
+        "length": 4,
+        "min": 200,
+        "max": 20000,
+        "default": 1400,
+        "multiple_of": 100
+      },
+      "37": {
+        "label": "High Score #4",
+        "start": "0x00215850",
+        "encoding": "int",
+        "length": 4,
+        "min": 100,
+        "max": 10000,
+        "default": 1200,
+        "multiple_of": 100
+      },
+      "38": {
+        "label": "HSTD Initials",
+        "start": "0x00215818",
+        "encoding": "enum",
+        "values": [
+          "3 INITIALS",
+          "10 LETTER NAME"
+        ],
+        "default": 0
+      },
+      "39": {
+        "label": "HSTD Reset Count",
+        "start": "0x00215810",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 9900,
+        "default": 2000,
+        "multiple_of": 10,
+        "special_values": {
+          "0": "OFF"
+        }
+      },
+      "40": {
+        "label": "Free Play",
+        "start": "0x00215938",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "41": {
+        "label": "Language",
+        "start": "0x00215A58",
+        "encoding": "enum",
+        "values": [
+          "ENGLISH",
+          "DEUTSCH",
+          "FRANCAIS",
+          "ESPANOL",
+          "ITALIANO"
+        ],
+        "default": 0
+      },
+      "42": {
+        "label": "Player Language Select",
+        "start": "0x00215A40",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "43": {
+        "label": "Custom Message",
+        "start": "0x00215A90",
+        "encoding": "enum",
+        "values": [
+          "OFF",
+          "ON"
+        ],
+        "default": 1
+      },
+      "44": {
+        "label": "Knocker Volume",
+        "start": "0x00215930",
+        "encoding": "enum",
+        "values": [
+          "OFF",
+          "LOW",
+          "NORMAL"
+        ],
+        "default": 0
+      },
+      "45": {
+        "label": "Start Game on Credit",
+        "start": "0x00215928",
+        "encoding": "enum",
+        "values": [
+          "OFF",
+          "FIRST ONLY",
+          "ALL CREDITS"
+        ],
+        "default": 0
+      },
+      "46": {
+        "label": "Game Restart",
+        "start": "0x00215920",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "47": {
+        "label": "Game Mode on Start",
+        "start": "0x00215910",
+        "encoding": "enum",
+        "values": [
+          "STANDARD",
+          "CHALLENGE"
+        ],
+        "default": 0
+      },
+      "48": {
+        "label": "Start Button Attract Mode Illum.",
+        "start": "0x00215B60",
+        "encoding": "enum",
+        "values": [
+          "ALWAYS OFF",
+          "BLINKING",
+          "ALWAYS ON"
+        ],
+        "default": 1
+      },
+      "49": {
+        "label": "Allow Left+start to End Game",
+        "start": "0x00215918",
+        "encoding": "enum",
+        "values": [
+          "NEVER",
+          "FREE PLAY ONLY",
+          "ALWAYS"
+        ],
+        "default": 0
+      },
+      "50": {
+        "label": "Ball Save Time",
+        "start": "0x00215900",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 15,
+        "default": 0,
+        "special_values": {
+          "0": "NO BALL SAVES"
+        },
+        "units": "seconds"
+      },
+      "51": {
+        "label": "Target Game Time",
+        "start": "0x002158F8",
+        "encoding": "int",
+        "length": 4,
+        "min": 89,
+        "max": 180,
+        "default": 89,
+        "special_values": {
+          "89": "NO TARGET TIME"
+        },
+        "units": "seconds"
+      },
+      "52": {
+        "label": "Coindoor Ball Saver",
+        "start": "0x002158E0",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "53": {
+        "label": "Competition Mode",
+        "start": "0x002158D8",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "54": {
+        "label": "Fast Boot",
+        "start": "0x00215A70",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "55": {
+        "label": "Q24 Option",
+        "start": "0x002158C8",
+        "encoding": "enum",
+        "values": [
+          "COIN METER",
+          "TOKEN DISPENSER",
+          "KNOCKER"
+        ],
+        "default": 2
+      },
+      "56": {
+        "label": "Ticket Dispenser",
+        "start": "0x002158C0",
+        "encoding": "enum",
+        "values": [
+          "NONE",
+          "DELTRONIC DL-1275 WIDE",
+          "DELTRONIC DL-1275 STD.",
+          "ENTROPY 2000 TD-963CR",
+          "BENCHMARK INTELLI-DUAL",
+          "TICKETLESS",
+          "EWALLET"
+        ],
+        "default": 0
+      },
+      "57": {
+        "label": "Player Game Mode",
+        "start": "0x002158B8",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "58": {
+        "label": "Player Competition Mode",
+        "start": "0x002158B0",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "59": {
+        "label": "Player Challenge Mode",
+        "start": "0x002158A8",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "60": {
+        "label": "Player Cooperation Mode",
+        "start": "0x002158A0",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "61": {
+        "label": "Dj Mixer Mode",
+        "start": "0x00215898",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "62": {
+        "label": "Dj Mixer Playlist Mode",
+        "start": "0x00215890",
+        "encoding": "enum",
+        "values": [
+          "ORDERED PLAYBACK",
+          "SHUFFLE PLAYBACK"
+        ],
+        "default": 0
+      },
+      "63": {
+        "label": "Dj Mixer Playlist Repeat",
+        "start": "0x00215888",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "64": {
+        "label": "Location ID",
+        "start": "0x00215A50",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 9999,
+        "default": 0
+      },
+      "65": {
+        "label": "Game ID",
+        "start": "0x00215A60",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 9999,
+        "default": 0
+      },
+      "66": {
+        "label": "Time Format",
+        "start": "0x00215A88",
+        "encoding": "enum",
+        "values": [
+          "12-HOUR",
+          "24-HOUR"
+        ],
+        "default": 0
+      },
+      "67": {
+        "label": "Pricing Format",
+        "start": "0x00215A80",
+        "encoding": "enum",
+        "values": [
+          "STANDARD",
+          "MINIMAL",
+          "STD W/ MONETARY SYMBOL",
+          "MIN W/ MONETARY SYMBOL"
+        ],
+        "default": 0
+      },
+      "68": {
+        "label": "Credit Format",
+        "start": "0x00215A78",
+        "encoding": "enum",
+        "values": [
+          "ACTUAL FRACTION",
+          "REDUCED FRACTION"
+        ],
+        "default": 1
+      },
+      "69": {
+        "label": "Coin Input Delay",
+        "start": "0x00215808",
+        "encoding": "int",
+        "length": 4,
+        "min": 30,
+        "max": 61,
+        "default": 30,
+        "special_values": {
+          "61": "OFF"
+        }
+      },
+      "70": {
+        "label": "Lost Ball Recovery",
+        "start": "0x00215800",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "71": {
+        "label": "Coin Door Disable Tilt",
+        "start": "0x002157F8",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "72": {
+        "label": "Coin Door Open Node Bus Power",
+        "start": "0x00215B58",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "73": {
+        "label": "GI LED Brightness",
+        "start": "0x00215B28",
+        "encoding": "int",
+        "length": 4,
+        "min": 25,
+        "max": 100,
+        "default": 100,
+        "suffix": "%"
+      },
+      "74": {
+        "label": "GI LED Max Brightness",
+        "start": "0x00215B20",
+        "encoding": "int",
+        "length": 4,
+        "min": 64,
+        "max": 255,
+        "default": 255
+      },
+      "75": {
+        "label": "Insert LED Brightness",
+        "start": "0x00215B18",
+        "encoding": "int",
+        "length": 4,
+        "min": 25,
+        "max": 100,
+        "default": 100,
+        "suffix": "%"
+      },
+      "76": {
+        "label": "Insert LED Max Brightness",
+        "start": "0x00215B10",
+        "encoding": "int",
+        "length": 4,
+        "min": 64,
+        "max": 255,
+        "default": 255
+      },
+      "77": {
+        "label": "Flasher LED Brightness",
+        "start": "0x00215B08",
+        "encoding": "int",
+        "length": 4,
+        "min": 25,
+        "max": 100,
+        "default": 100,
+        "suffix": "%"
+      },
+      "78": {
+        "label": "Flasher LED Max Brightness",
+        "start": "0x00215B00",
+        "encoding": "int",
+        "length": 4,
+        "min": 64,
+        "max": 255,
+        "default": 255
+      },
+      "79": {
+        "label": "Cabinet LED Brightness",
+        "start": "0x00215AF8",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 100,
+        "default": 100,
+        "suffix": "%"
+      },
+      "80": {
+        "label": "Attract Mode B.BOX Brightness",
+        "start": "0x00215AF0",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 100,
+        "default": 100,
+        "suffix": "%"
+      },
+      "81": {
+        "label": "Game Play B.BOX Brightness",
+        "start": "0x00215AE8",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 100,
+        "default": 100,
+        "suffix": "%"
+      },
+      "82": {
+        "label": "Service Menu B.BOX Brightness",
+        "start": "0x00215AE0",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 100,
+        "default": 2,
+        "suffix": "%"
+      }
+    },
+    "Feature Adjustments": {
+      "01": {
+        "label": "Difficulty",
+        "start": "0x002157E8",
+        "encoding": "enum",
+        "values": [
+          "SWEET",
+          "SASSY",
+          "STERN"
+        ],
+        "default": 0
+      },
+      "02": {
+        "label": "VUK Collects Lit Bumpers",
+        "start": "0x002157E0",
+        "encoding": "enum",
+        "values": [
+          "NEVER",
+          "ALWAYS",
+          "IF ALL ROLLOVERS LIT"
+        ],
+        "default": 1
+      },
+      "03": {
+        "label": "VUK Resets Top Lanes",
+        "start": "0x002157D8",
+        "encoding": "enum",
+        "values": [
+          "NEVER",
+          "ALWAYS",
+          "IF ALL ROLLOVERS LIT"
+        ],
+        "default": 2
+      },
+      "04": {
+        "label": "Top Lanes Carryover",
+        "start": "0x002157D0",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "05": {
+        "label": "Skill Shot Awards Top Lane",
+        "start": "0x002157C8",
+        "encoding": "enum",
+        "values": [
+          "NEVER",
+          "ALWAYS",
+          "IF BALL START",
+          "IF BLINKING"
+        ],
+        "default": 3
+      },
+      "06": {
+        "label": "Lane Finishes to Incr. Pops",
+        "start": "0x002157C0",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 5,
+        "default": 1
+      },
+      "07": {
+        "label": "Upgraded Pops Carryover",
+        "start": "0x002157B8",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "08": {
+        "label": "Lane Finishes to Incr. Targets",
+        "start": "0x002157B0",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 5,
+        "default": 2
+      },
+      "09": {
+        "label": "Reels Show High Scores",
+        "start": "0x002157A8",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "10": {
+        "label": "High Scores Cycle Number",
+        "start": "0x002157A0",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 10,
+        "default": 2
+      },
+      "11": {
+        "label": "Trough Power",
+        "start": "0x00215798",
+        "encoding": "int",
+        "length": 4,
+        "min": 100,
+        "max": 255,
+        "default": 155
+      },
+      "12": {
+        "label": "Top Eject Power",
+        "start": "0x00215790",
+        "encoding": "int",
+        "length": 4,
+        "min": 100,
+        "max": 255,
+        "default": 155
+      },
+      "13": {
+        "label": "Flipper Power",
+        "start": "0x00215788",
+        "encoding": "int",
+        "length": 4,
+        "min": 100,
+        "max": 255,
+        "default": 210
+      },
+      "14": {
+        "label": "Slingshot Power",
+        "start": "0x00215780",
+        "encoding": "int",
+        "length": 4,
+        "min": 100,
+        "max": 255,
+        "default": 200
+      },
+      "15": {
+        "label": "Pop Bumper Power",
+        "start": "0x00215778",
+        "encoding": "int",
+        "length": 4,
+        "min": 100,
+        "max": 255,
+        "default": 200
+      },
+      "16": {
+        "label": "Knocker Power",
+        "start": "0x00215770",
+        "encoding": "int",
+        "length": 4,
+        "min": 100,
+        "max": 255,
+        "default": 155
+      },
+      "17": {
+        "label": "Bell Power",
+        "start": "0x00215768",
+        "encoding": "int",
+        "length": 4,
+        "min": 100,
+        "max": 255,
+        "default": 155
+      },
+      "18": {
+        "label": "1S Reel Sound Disabled",
+        "start": "0x00215760",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "19": {
+        "label": "10S Reel Sound Disabled",
+        "start": "0x00215758",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "20": {
+        "label": "100S Reel Sound Disabled",
+        "start": "0x00215750",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "21": {
+        "label": "1000S Reel Sound Disabled",
+        "start": "0x00215748",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "22": {
+        "label": "Bell #1 Installed",
+        "start": "0x00215740",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "23": {
+        "label": "Bell #2 Installed",
+        "start": "0x00215738",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "24": {
+        "label": "Bell #3 Installed",
+        "start": "0x00215730",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "25": {
+        "label": "Ones Offset",
+        "start": "0x00215728",
+        "encoding": "int",
+        "length": 4,
+        "min": -5,
+        "max": 5,
+        "default": 0
+      },
+      "26": {
+        "label": "Tens Offset",
+        "start": "0x00215720",
+        "encoding": "int",
+        "length": 4,
+        "min": -5,
+        "max": 5,
+        "default": 0
+      },
+      "27": {
+        "label": "Hundreds Offset",
+        "start": "0x00215718",
+        "encoding": "int",
+        "length": 4,
+        "min": -5,
+        "max": 5,
+        "default": 0
+      },
+      "28": {
+        "label": "Thousands Offset",
+        "start": "0x00215710",
+        "encoding": "int",
+        "length": 4,
+        "min": -5,
+        "max": 5,
+        "default": 0
+      },
+      "29": {
+        "label": "Credit Offset",
+        "start": "0x00215708",
+        "encoding": "int",
+        "length": 4,
+        "min": -5,
+        "max": 5,
+        "default": 0
+      },
+      "30": {
+        "label": "Music Attenuation",
+        "start": "0x00215700",
+        "encoding": "int",
+        "length": 4,
+        "min": -60,
+        "max": 60,
+        "default": 0
+      },
+      "31": {
+        "label": "Speech Attenuation",
+        "start": "0x002156F8",
+        "encoding": "int",
+        "length": 4,
+        "min": -60,
+        "max": 60,
+        "default": 0
+      },
+      "32": {
+        "label": "Bell Attenuation",
+        "start": "0x002156F0",
+        "encoding": "int",
+        "length": 4,
+        "min": -60,
+        "max": 60,
+        "default": 0
+      },
+      "33": {
+        "label": "Sfx Attenuation",
+        "start": "0x002156E8",
+        "encoding": "int",
+        "length": 4,
+        "min": -60,
+        "max": 60,
+        "default": 0
+      },
+      "34": {
+        "label": "1 SW.+ Trough = End of Ball",
+        "start": "0x002156E0",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      }
+    },
+    "Other Adjustments": {
+      "01": {
+        "label": "Coin Door Interlock Sw Present",
+        "start": "0x00215B50",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "02": {
+        "label": "Front Volume Knob",
+        "start": "0x00215B48",
+        "encoding": "enum",
+        "values": [
+          "HEADPHONES VOL. ONLY",
+          "HEADPHONES + CAB. VOL.",
+          "DISABLED"
+        ],
+        "default": 0
+      },
+      "03": {
+        "label": "Mute If Headphones Detected",
+        "start": "0x00215B40",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "04": {
+        "label": "Mute Knocker If Hp Detected",
+        "start": "0x00215B38",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "05": {
+        "label": "Disable Q24 Knock If Hp Detected",
+        "start": "0x00215B30",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "06": {
+        "label": "Backbox to Cabinet Speaker Balance",
+        "start": "0x00215AD8",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 60,
+        "default": 30
+      },
+      "07": {
+        "label": "Backbox Speaker Type",
+        "start": "0x00215AD0",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 1,
+        "default": 0
+      },
+      "08": {
+        "label": "Cabinet Speaker Type",
+        "start": "0x00215AC8",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 1,
+        "default": 0
+      },
+      "09": {
+        "label": "Audio Filter",
+        "start": "0x00215AC0",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 2,
+        "default": 1
+      },
+      "10": {
+        "label": "Master Volume Max Setting",
+        "start": "0x00215AB8",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 64,
+        "default": 64
+      },
+      "11": {
+        "label": "Master Volume Min Setting",
+        "start": "0x00215AB0",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 64,
+        "default": 0
+      },
+      "12": {
+        "label": "Headphones Volume Max Setting",
+        "start": "0x00215AA8",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 64,
+        "default": 64
+      },
+      "13": {
+        "label": "Headphones Volume Min Setting",
+        "start": "0x00215AA0",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 64,
+        "default": 0
+      },
+      "14": {
+        "label": "Coil Pulse Power",
+        "start": "0x00215A98",
+        "encoding": "enum",
+        "values": [
+          "HARD",
+          "SOFT",
+          "NORMAL"
+        ],
+        "default": 2
+      },
+      "15": {
+        "label": "Flash Lamp Power",
+        "start": "0x00215A68",
+        "encoding": "enum",
+        "values": [
+          "OFF",
+          "DIM",
+          "NORMAL"
+        ],
+        "default": 2
+      },
+      "16": {
+        "label": "Music Volume",
+        "start": "0x00215A48",
+        "encoding": "int",
+        "length": 4,
+        "min": 1,
+        "max": 15,
+        "default": 1
+      },
+      "17": {
+        "label": "Ticket Dispense Retries",
+        "start": "0x00215A38",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 5,
+        "default": 0
+      },
+      "18": {
+        "label": "Ticket Dispenser Rest Time MS",
+        "start": "0x00215A30",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 1000,
+        "default": 0
+      },
+      "19": {
+        "label": "Master Volume Setting",
+        "start": "0x00215A28",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 64,
+        "default": 64
+      },
+      "20": {
+        "label": "Main Volume Setting",
+        "start": "0x00215A20",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 64,
+        "default": 64
+      },
+      "21": {
+        "label": "Center Volume Setting",
+        "start": "0x00215A18",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 64,
+        "default": 64
+      },
+      "22": {
+        "label": "Headphones Volume Setting",
+        "start": "0x00215A10",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 64,
+        "default": 64
+      },
+      "23": {
+        "label": "Play Attract Tutorial Videos",
+        "start": "0x00215A08",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "24": {
+        "label": "Bill Validator",
+        "start": "0x00215908",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "25": {
+        "label": "Timed Plunger",
+        "start": "0x002158F0",
+        "encoding": "int",
+        "length": 4,
+        "min": 0,
+        "max": 300,
+        "default": 0,
+        "special_values": {
+          "0": "OFF"
+        },
+        "units": "seconds"
+      },
+      "26": {
+        "label": "Flipper Ball Launch",
+        "start": "0x002158E8",
+        "encoding": "enum",
+        "values": [
+          "OFF",
+          "LEFT FLIPPER",
+          "RIGHT FLIPPER",
+          "EITHER FLIPPER",
+          "BOTH FLIPPERS"
+        ],
+        "default": 0
+      },
+      "27": {
+        "label": "Consolation Ball",
+        "start": "0x002158D0",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 1
+      },
+      "28": {
+        "label": "Team Scores",
+        "start": "0x00215880",
+        "encoding": "enum",
+        "values": "no_yes",
+        "default": 0
+      },
+      "29": {
+        "label": "Demonstration/Show?",
+        "start": "0x002157F0",
+        "encoding": "enum",
+        "values": [
+          "NONE",
+          "LAS VEGAS",
+          "MIDWEST CLASSIC",
+          "TEXAS PINBALL FEST",
+          "NORTHWEST PINBALL",
+          "SOUTHERN FRIED",
+          "PINBALL EXPO",
+          "PINTASTIC"
+        ],
+        "default": 0
+      }
+    }
+  },
+  "audits": {
+    "Earnings Audits": {
+      "01": {
+        "label": "Total Paid Credits",
+        "start": "0x002161E0",
+        "encoding": "int",
+        "length": 4
+      },
+      "05": {
+        "label": "Coins Through Left Slot",
+        "start": "0x002161D0",
+        "encoding": "int",
+        "length": 4
+      },
+      "06": {
+        "label": "Coins Through Right Slot",
+        "start": "0x002161B0",
+        "encoding": "int",
+        "length": 4
+      },
+      "07": {
+        "label": "Coins Through Center Slot",
+        "start": "0x002161C0",
+        "encoding": "int",
+        "length": 4
+      },
+      "08": {
+        "label": "Coins Through Fourth Slot",
+        "start": "0x002161A0",
+        "encoding": "int",
+        "length": 4
+      },
+      "09": {
+        "label": "Coins Through Fifth Slot",
+        "start": "0x00216190",
+        "encoding": "int",
+        "length": 4
+      },
+      "10": {
+        "label": "Coins Through Sixth Slot",
+        "start": "0x00216180",
+        "encoding": "int",
+        "length": 4
+      },
+      "13": {
+        "label": "Meter Clicks",
+        "start": "0x00216170",
+        "encoding": "int",
+        "length": 4
+      }
+    },
+    "Standard Audits": {
+      "01": {
+        "label": "Total Balls Played",
+        "start": "0x00216160",
+        "encoding": "int",
+        "length": 4
+      },
+      "02": {
+        "label": "Total Extra Balls",
+        "start": "0x00216150",
+        "encoding": "int",
+        "length": 4
+      },
+      "04": {
+        "label": "Replay 1 Awards",
+        "start": "0x00216140",
+        "encoding": "int",
+        "length": 4
+      },
+      "05": {
+        "label": "Replay 2 Awards",
+        "start": "0x00216130",
+        "encoding": "int",
+        "length": 4
+      },
+      "06": {
+        "label": "Replay 3 Awards",
+        "start": "0x00216120",
+        "encoding": "int",
+        "length": 4
+      },
+      "07": {
+        "label": "Replay 4 Awards",
+        "start": "0x00216110",
+        "encoding": "int",
+        "length": 4
+      },
+      "10": {
+        "label": "Total Specials",
+        "start": "0x00216100",
+        "encoding": "int",
+        "length": 4
+      },
+      "12": {
+        "label": "Total Matches",
+        "start": "0x002160F0",
+        "encoding": "int",
+        "length": 4
+      },
+      "13": {
+        "label": "High Score Awards",
+        "start": "0x002160E0",
+        "encoding": "int",
+        "length": 4
+      },
+      "17": {
+        "label": "Total Competition Mode Plays",
+        "start": "0x002160B0",
+        "encoding": "int",
+        "length": 4
+      },
+      "18": {
+        "label": "Total Challenge Mode Plays",
+        "start": "0x002160A0",
+        "encoding": "int",
+        "length": 4
+      },
+      "19": {
+        "label": "Total Cooperative Mode Plays",
+        "start": "0x00216090",
+        "encoding": "int",
+        "length": 4
+      },
+      "20": {
+        "label": "Total Dj Mixer Uses",
+        "start": "0x00216080",
+        "encoding": "int",
+        "length": 4
+      },
+      "21": {
+        "label": "Total Plays Ended",
+        "start": "0x00216070",
+        "encoding": "int",
+        "length": 4
+      },
+      "22": {
+        "label": "0-249 Scores",
+        "start": "0x00216060",
+        "encoding": "int",
+        "length": 4
+      },
+      "23": {
+        "label": "250-499 Scores",
+        "start": "0x00216050",
+        "encoding": "int",
+        "length": 4
+      },
+      "24": {
+        "label": "500-749 Scores",
+        "start": "0x00216040",
+        "encoding": "int",
+        "length": 4
+      },
+      "25": {
+        "label": "750-999 Scores",
+        "start": "0x00216030",
+        "encoding": "int",
+        "length": 4
+      },
+      "26": {
+        "label": "1,000-1,249 Scores",
+        "start": "0x00216020",
+        "encoding": "int",
+        "length": 4
+      },
+      "27": {
+        "label": "1,250-1,499 Scores",
+        "start": "0x00216010",
+        "encoding": "int",
+        "length": 4
+      },
+      "28": {
+        "label": "1,500-1,999 Scores",
+        "start": "0x00216000",
+        "encoding": "int",
+        "length": 4
+      },
+      "29": {
+        "label": "2,000-2,499 Scores",
+        "start": "0x00215FF0",
+        "encoding": "int",
+        "length": 4
+      },
+      "30": {
+        "label": "2,500-2,999 Scores",
+        "start": "0x00215FE0",
+        "encoding": "int",
+        "length": 4
+      },
+      "31": {
+        "label": "3,000-3,999 Scores",
+        "start": "0x00215FD0",
+        "encoding": "int",
+        "length": 4
+      },
+      "32": {
+        "label": "4,0000-4,999 Scores",
+        "start": "0x00215FC0",
+        "encoding": "int",
+        "length": 4
+      },
+      "33": {
+        "label": "5,000-5,999 Scores",
+        "start": "0x00215FB0",
+        "encoding": "int",
+        "length": 4
+      },
+      "34": {
+        "label": "6,000-6,999 Scores",
+        "start": "0x00215FA0",
+        "encoding": "int",
+        "length": 4
+      },
+      "35": {
+        "label": "7,000-7,999 Scores",
+        "start": "0x00215F90",
+        "encoding": "int",
+        "length": 4
+      },
+      "36": {
+        "label": "8,000-8,999 Scores",
+        "start": "0x00215F80",
+        "encoding": "int",
+        "length": 4
+      },
+      "37": {
+        "label": "9,000-9,999 Scores",
+        "start": "0x00215F70",
+        "encoding": "int",
+        "length": 4
+      },
+      "38": {
+        "label": "10,000.0+ Scores",
+        "start": "0x00215F60",
+        "encoding": "int",
+        "length": 4
+      },
+      "40": {
+        "label": "Service Credits",
+        "start": "0x00215F50",
+        "encoding": "int",
+        "length": 4
+      },
+      "41": {
+        "label": "Ball Search Started",
+        "start": "0x00215F40",
+        "encoding": "int",
+        "length": 4
+      },
+      "42": {
+        "label": "Lost Ball Feeds",
+        "start": "0x00215F30",
+        "encoding": "int",
+        "length": 4
+      },
+      "43": {
+        "label": "Lost Ball Game Starts",
+        "start": "0x00215F20",
+        "encoding": "int",
+        "length": 4
+      },
+      "44": {
+        "label": "Left Drains",
+        "start": "0x00215F10",
+        "encoding": "int",
+        "length": 4
+      },
+      "46": {
+        "label": "Right Drains",
+        "start": "0x00215F00",
+        "encoding": "int",
+        "length": 4
+      },
+      "47": {
+        "label": "Tilts",
+        "start": "0x00215EF0",
+        "encoding": "int",
+        "length": 4
+      },
+      "48": {
+        "label": "Total Balls Saved",
+        "start": "0x00215EE0",
+        "encoding": "int",
+        "length": 4
+      },
+      "49": {
+        "label": "Left Flipper Used",
+        "start": "0x00215ED0",
+        "encoding": "int",
+        "length": 4
+      },
+      "50": {
+        "label": "Right Flipper Used",
+        "start": "0x00215EC0",
+        "encoding": "int",
+        "length": 4
+      },
+      "51": {
+        "label": "1 Player Games",
+        "start": "0x00215EB0",
+        "encoding": "int",
+        "length": 4
+      },
+      "52": {
+        "label": "2 Player Games",
+        "start": "0x00215EA0",
+        "encoding": "int",
+        "length": 4
+      },
+      "53": {
+        "label": "3 Player Games",
+        "start": "0x00215E90",
+        "encoding": "int",
+        "length": 4
+      },
+      "54": {
+        "label": "4 Player Games",
+        "start": "0x00215E80",
+        "encoding": "int",
+        "length": 4
+      },
+      "55": {
+        "label": "0 - 1 Minute Games",
+        "start": "0x00215E70",
+        "encoding": "int",
+        "length": 4
+      },
+      "56": {
+        "label": "1 - 1.5 Minute Games",
+        "start": "0x00215E60",
+        "encoding": "int",
+        "length": 4
+      },
+      "57": {
+        "label": "1.5 - 2 Minute Games",
+        "start": "0x00215E50",
+        "encoding": "int",
+        "length": 4
+      },
+      "58": {
+        "label": "2 - 2.5 Minute Games",
+        "start": "0x00215E40",
+        "encoding": "int",
+        "length": 4
+      },
+      "59": {
+        "label": "2.5 - 3 Minute Games",
+        "start": "0x00215E30",
+        "encoding": "int",
+        "length": 4
+      },
+      "60": {
+        "label": "3 - 3.5 Minute Games",
+        "start": "0x00215E20",
+        "encoding": "int",
+        "length": 4
+      },
+      "61": {
+        "label": "3.5 - 4 Minute Games",
+        "start": "0x00215E10",
+        "encoding": "int",
+        "length": 4
+      },
+      "62": {
+        "label": "4 - 5 Minute Games",
+        "start": "0x00215E00",
+        "encoding": "int",
+        "length": 4
+      },
+      "63": {
+        "label": "5 - 6 Minute Games",
+        "start": "0x00215DF0",
+        "encoding": "int",
+        "length": 4
+      },
+      "64": {
+        "label": "6 - 8 Minute Games",
+        "start": "0x00215DE0",
+        "encoding": "int",
+        "length": 4
+      },
+      "65": {
+        "label": "8 - 10 Minute Games",
+        "start": "0x00215DD0",
+        "encoding": "int",
+        "length": 4
+      },
+      "66": {
+        "label": "10 - 15 Minute Games",
+        "start": "0x00215DC0",
+        "encoding": "int",
+        "length": 4
+      },
+      "67": {
+        "label": "15+ Minute Games",
+        "start": "0x00215DB0",
+        "encoding": "int",
+        "length": 4
+      }
+    },
+    "Feature Audits": {
+      "01": {
+        "label": "Left Top Lane",
+        "start": "0x00215D40",
+        "encoding": "int",
+        "length": 4
+      },
+      "02": {
+        "label": "Top Lane #2",
+        "start": "0x00215D30",
+        "encoding": "int",
+        "length": 4
+      },
+      "03": {
+        "label": "Top Lane #3",
+        "start": "0x00215D20",
+        "encoding": "int",
+        "length": 4
+      },
+      "04": {
+        "label": "Top Lane #4",
+        "start": "0x00215D10",
+        "encoding": "int",
+        "length": 4
+      },
+      "05": {
+        "label": "One Point Switch",
+        "start": "0x00215D00",
+        "encoding": "int",
+        "length": 4
+      },
+      "06": {
+        "label": "Parachute Lane",
+        "start": "0x00215CF0",
+        "encoding": "int",
+        "length": 4
+      },
+      "07": {
+        "label": "Left Outlane",
+        "start": "0x00215CE0",
+        "encoding": "int",
+        "length": 4
+      },
+      "08": {
+        "label": "Right Outlane",
+        "start": "0x00215CD0",
+        "encoding": "int",
+        "length": 4
+      },
+      "09": {
+        "label": "Left Return Lane",
+        "start": "0x00215CC0",
+        "encoding": "int",
+        "length": 4
+      },
+      "10": {
+        "label": "Right Return Lane",
+        "start": "0x00215CB0",
+        "encoding": "int",
+        "length": 4
+      },
+      "11": {
+        "label": "Center Drain",
+        "start": "0x00215CA0",
+        "encoding": "int",
+        "length": 4
+      },
+      "12": {
+        "label": "Top Left Bumper",
+        "start": "0x00215C90",
+        "encoding": "int",
+        "length": 4
+      },
+      "13": {
+        "label": "Top Right Bumper",
+        "start": "0x00215C80",
+        "encoding": "int",
+        "length": 4
+      },
+      "14": {
+        "label": "Bottom Left Bumper",
+        "start": "0x00215C70",
+        "encoding": "int",
+        "length": 4
+      },
+      "15": {
+        "label": "Bottom Right Bumper",
+        "start": "0x00215C60",
+        "encoding": "int",
+        "length": 4
+      },
+      "16": {
+        "label": "Yellow Bumper",
+        "start": "0x00215C50",
+        "encoding": "int",
+        "length": 4
+      },
+      "17": {
+        "label": "Left Slingshot",
+        "start": "0x00215C40",
+        "encoding": "int",
+        "length": 4
+      },
+      "18": {
+        "label": "Right Slingshot",
+        "start": "0x00215C30",
+        "encoding": "int",
+        "length": 4
+      },
+      "19": {
+        "label": "Shooter Return Star Rollover",
+        "start": "0x00215C20",
+        "encoding": "int",
+        "length": 4
+      },
+      "20": {
+        "label": "Pop Bumper Star Rollover",
+        "start": "0x00215C10",
+        "encoding": "int",
+        "length": 4
+      },
+      "21": {
+        "label": "Pop Bumper Exit Star Rollover",
+        "start": "0x00215C00",
+        "encoding": "int",
+        "length": 4
+      },
+      "22": {
+        "label": "Top Right Star Rollover",
+        "start": "0x00215BF0",
+        "encoding": "int",
+        "length": 4
+      },
+      "23": {
+        "label": "Star Rollover #1 (Left)",
+        "start": "0x00215BE0",
+        "encoding": "int",
+        "length": 4
+      },
+      "24": {
+        "label": "Star Rollover #2",
+        "start": "0x00215BD0",
+        "encoding": "int",
+        "length": 4
+      },
+      "25": {
+        "label": "Star Rollover #3",
+        "start": "0x00215BC0",
+        "encoding": "int",
+        "length": 4
+      },
+      "26": {
+        "label": "Star Rollover #4",
+        "start": "0x00215BB0",
+        "encoding": "int",
+        "length": 4
+      },
+      "27": {
+        "label": "Left Bullseye Outer",
+        "start": "0x00215BA0",
+        "encoding": "int",
+        "length": 4
+      },
+      "28": {
+        "label": "Right Bullseye Outer",
+        "start": "0x00215B90",
+        "encoding": "int",
+        "length": 4
+      },
+      "29": {
+        "label": "Left Bullseye Inner",
+        "start": "0x00215B80",
+        "encoding": "int",
+        "length": 4
+      },
+      "30": {
+        "label": "Right Bullseye Inner",
+        "start": "0x00215B70",
+        "encoding": "int",
+        "length": 4
+      }
+    },
+    "Other Audits": {
+      "01": {
+        "label": "Hidden Aud For Au_total_regular_plays",
+        "start": "0x002160D0",
+        "encoding": "int",
+        "length": 4
+      },
+      "02": {
+        "label": "Hidden Aud For Au_total_tournament_plays",
+        "start": "0x002160C0",
+        "encoding": "int",
+        "length": 4
+      },
+      "03": {
+        "label": "Hidden Aud For Au_game_time",
+        "start": "0x00215DA0",
+        "encoding": "int",
+        "length": 4
+      },
+      "04": {
+        "label": "Hidden Aud For Au_game_time_vp",
+        "start": "0x00215D90",
+        "encoding": "int",
+        "length": 4
+      },
+      "05": {
+        "label": "Hidden Aud For Au_game_time_vp_not_endgame",
+        "start": "0x00215D80",
+        "encoding": "int",
+        "length": 4
+      },
+      "06": {
+        "label": "Hidden Aud For Au_ball_time",
+        "start": "0x00215D70",
+        "encoding": "int",
+        "length": 4
+      },
+      "07": {
+        "label": "Hidden Aud For Au_ball_time_vp",
+        "start": "0x00215D60",
+        "encoding": "int",
+        "length": 4
+      },
+      "08": {
+        "label": "Hidden Aud For Au_ball_time_vp_recent_score",
+        "start": "0x00215D50",
+        "encoding": "int",
+        "length": 4
+      }
+    }
+  }
+}

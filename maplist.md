@@ -451,6 +451,7 @@
 * [Galaxy][aacb5] _galaxy_
 * [Game Show (LA-3)][0d9a1] _gs_la3_
 * [Game Show (LU-4 Europe)][0d9a1] _gs_lu4_
+* [Game of Thrones Limited Edition (1.37.0)][69e6a] _got_137h_
 * [Games, The][aa641] _thegames_
 * [Games, The (rev. 1)][aa641] _thegamsb_
 * [Games, The (rev. 2 MOD)][aa641] _thegamsc_
@@ -475,6 +476,7 @@
 * [Getaway: High Speed II, The (P-B Prototype)][7ab94] _gw_pb_
 * [Getaway: High Speed II, The (P-C Prototype)][7ab94] _gw_pc_
 * [Getaway: High Speed II, The (P-D LED Ghost Fix)][7ab94] _gw_pd_
+* [Ghostbusters Limited Edition (1.17.0)][a540f] _gbust_117h_
 * [Gilligan's Island (D-3 LED Ghost Fix)][ed1ba] _gi_d3_
 * [Gilligan's Island (D-4 LED Ghost Fix)][2cac3] _gi_d4_
 * [Gilligan's Island (D-6 LED Ghost Fix)][71afe] _gi_d6_
@@ -688,6 +690,7 @@
 * [Jurassic Park (5.01)][5fa99] _jupk_501_
 * [Jurassic Park (5.13)][ef564] _jupk_513_
 * [Jurassic Park (6.00 unofficial MOD)][ef564] _jupk_600_
+* [KISS Limited Edition (1.41.0)][6b8ea] _kiss15_141h_
 * [Kingpin (Beta 1.05)][1318a] _kpb105_
 * [Kingpin (V1.06)][1318a] _kpv106_
 * [Kings of Steel][913b3] _kosteel_
@@ -719,6 +722,7 @@
 * [Last Action Hero (1.13 unofficial MOD)][1946d] _lah_113_
 * [Lectronamo][a1bbc] _lectrono_
 * [Lectronamo (Free Play)][a022a] _lectrofp_
+* [Legends of Wrestlemania Limited Edition (1.35.0)][65ba0] _wwe_135h_
 * [Lethal Weapon 3 (2.00)][d9993] _lw3_200_
 * [Lethal Weapon 3 (2.03)][d9993] _lw3_203_
 * [Lethal Weapon 3 (2.04 English)][d9993] _lw3_e204_
@@ -930,6 +934,8 @@
 * [Oba-Oba (old hardware)][6b630] _obaobao_
 * [Operation Thunder][d6315] _opthund_
 * [Orbitor 1][8c7db] _orbitor1_
+* [Pabst Can Crusher, The (1.01.0)][08384] _pabst_101_
+* [Pabst Can Crusher, The (1.02.0)][73887] _pabst_102_
 * [Panthera][dbe48] _panthera_
 * [Panthera (7-digit conversion)][5bc8d] _panther7_
 * [Paragon][b62f3] _paragon_
@@ -1007,6 +1013,8 @@
 * [Power Play][85761] _pwerplay_
 * [Power Play (Free Play)][e1335] _pwerplab_
 * [Power Play (Free Play+)][9a836] _pwerplac_
+* [Primus (1.03.0)][90d80] _primus_103_
+* [Primus (1.04.0)][516f9] _primus_104_
 * [Punk!][aa641] _punk_
 * [Q*Bert's Quest][aa641] _qbquest_
 * [Quicksilver][95bea] _quicksil_
@@ -1580,6 +1588,7 @@
 * [White Water (P-6 Prototype)][8daf4] _ww_p6_
 * [White Water (P-8 Prototype)][f2c82] _ww_p8_
 * [White Water (P-9 Prototype LED Ghost Fix)][f2c82] _ww_p9_
+* [Whoa Nellie! Big Juicy Melons (1.55.0)][4fd01] _wnbjm_155_
 * [Wild Fyre][a1bbc] _wildfyre_
 * [Wild Fyre (Free Play)][a022a] _wildfyfp_
 * [Wipe Out (rev. 2 alternate set)][f627b] _wipeouta_
@@ -1606,6 +1615,7 @@
 * [World Poker Tour (V14.0 Italian)][0594c] _wpt_140i_
 * [World Poker Tour (V14.0 Spanish)][0594c] _wpt_140l_
 * [World Poker Tour (V14.0)][0594c] _wpt_140a_
+* [Wrestlemania (1.35.0)][22576] _wwe_135_
 * [X's & O's][913b3] _xsandos_
 * [X's & O's (Free Play)][07ad3] _xsandosa_
 * [X-Files, The (2.00)][f915c] _xfiles20_
@@ -1638,6 +1648,7 @@
 [07ad3]: maps/bally/as-2518-35/system-rom-53-freeplay.map.json
 [07db4]: maps/atari/aavenger.map.json
 [0834d]: maps/williams/wpc/sttng_x8.map.json
+[08384]: maps/stern/spike1/pabst_101.map.json
 [098e2]: maps/williams/system11/pool_l7.map.json
 [0a691]: maps/williams/wpc/rs_lx4.map.json
 [0b947]: maps/stern/sam/sman_261.map.json
@@ -1667,6 +1678,7 @@
 [1d953]: maps/bally/as-2518-35/blakpyra.map.json
 [1f1b2]: maps/sega/whitestar/startrp.map.json
 [2062d]: maps/williams/system11/bnzai_l3.map.json
+[22576]: maps/stern/spike1/wwe_135.map.json
 [2266b]: maps/stern/whitestar/shrky207.map.json
 [226ae]: maps/williams/system6/frpwr_l6.map.json
 [22e88]: maps/gottlieb/system3/silvslug.map.json
@@ -1751,7 +1763,9 @@
 [4e79a]: maps/dataeast/version3b/mav_200.map.json
 [4f163]: maps/williams/wpc/taf_l5c.map.json
 [4fa47]: maps/gottlieb/system80b/80b-8digit-C-10KB.map.json
+[4fd01]: maps/stern/spike1/wnbjm_155.map.json
 [4feb4]: maps/stern/whitestar/playboys.map.json
+[516f9]: maps/stern/spike1/primus_104.map.json
 [5241f]: maps/zaccaria/gen1/hod.map.json
 [525d3]: maps/williams/system11/pb_l5.map.json
 [54350]: maps/williams/system4/flash_l2.map.json
@@ -1784,6 +1798,7 @@
 [62631]: maps/williams/wpc/dm_h6.map.json
 [64073]: maps/gottlieb/system3/hoops.map.json
 [65237]: maps/bally/as-2518-35/embryon-freeplay.map.json
+[65ba0]: maps/stern/spike1/wwe_135h.map.json
 [65d3f]: maps/sega/whitestar/jplstw22.map.json
 [65fa1]: maps/williams/wpc/tom_13.map.json
 [6673f]: maps/gottlieb/system3/bighurt.map.json
@@ -1792,10 +1807,12 @@
 [689df]: maps/williams/wpc/bop_l6.map.json
 [68aff]: maps/sega/whitestar/swtril30.map.json
 [693df]: maps/williams/wpc/totan_14.map.json
+[69e6a]: maps/stern/spike1/got_137h.map.json
 [6aeb4]: maps/williams/wpc/dm_pa2.map.json
 [6affc]: maps/williams/wpc/fh_905h.map.json
 [6b37e]: maps/williams/system11/esha_la3.map.json
 [6b630]: maps/taito/shock.map.json
+[6b8ea]: maps/stern/spike1/kiss15_141h.map.json
 [6ed11]: maps/williams/wpc/ft_l4.map.json
 [6ee5e]: maps/dataeast/version2/poto_a32.map.json
 [6fae7]: maps/stern/sam/smanve_100.map.json
@@ -1808,6 +1825,7 @@
 [71afe]: maps/williams/wpc/gi_l6.map.json
 [72274]: maps/stern/whitestar/rip300.map.json
 [72d1a]: maps/williams/system7/generic-10KB.map.json
+[73887]: maps/stern/spike1/pabst_102.map.json
 [73dbe]: maps/williams/wpc/tafg_h3.map.json
 [7484c]: maps/sega/whitestar/apollo13.map.json
 [748d8]: maps/williams/wpc/jy_03.map.json
@@ -1867,6 +1885,7 @@
 [8f033]: maps/williams/system11/milln_l3.map.json
 [8f9ea]: maps/williams/wpc/jb_04a.map.json
 [8fb52]: maps/sega/whitestar/spacejam.map.json
+[90d80]: maps/stern/spike1/primus_103.map.json
 [913b3]: maps/bally/as-2518-35/system-rom-53.map.json
 [923be]: maps/dataeast/version3b/frankst.map.json
 [92c78]: maps/bally/as-2518-35/frontier.map.json
@@ -1900,6 +1919,7 @@
 [a247f]: maps/sega/whitestar/swtril43.map.json
 [a26fb]: maps/bally/as-2518-35/spectrum.map.json
 [a53d8]: maps/taito/obaoba.map.json
+[a540f]: maps/stern/spike1/gbust_117h.map.json
 [a5e13]: maps/williams/wpc/mm_05.map.json
 [a62f1]: maps/williams/system11/tsptr_l3.map.json
 [a6d50]: maps/williams/wpc/cv_11.map.json
