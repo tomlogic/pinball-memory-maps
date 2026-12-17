@@ -3,7 +3,11 @@
     "Every field is read from the game program's own tables through its symbols; see",
     "README.md in this directory. Addresses are the running program's memory, not",
     "offsets into the .nv file.",
-    "From the program only: not yet checked against a running game."
+    "From the program. Checked by buffdriver on 2026-12-16 against captures of played games",
+    "(tomlogic/pinball-memory-maps#212): in the saved .nv all 119 adjustment, 99 audit and 5",
+    "high-score records hold their checks, every audit total equals the one in live memory, and the",
+    "player score addresses and width agree. Adjustment and high-score values were not compared with",
+    "the service menu."
   ],
   "_fileformat": 0.9,
   "_metadata": {

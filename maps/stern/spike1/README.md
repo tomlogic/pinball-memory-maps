@@ -15,8 +15,10 @@ program's own tables, read by a generator from the `game` file of Stern's update
 that revision. Two programs of one title never share addresses (Primus 1.03 and 1.04
 differ in every field), so each revision has its own map.
 
-The maps of the two games that were also read on a running machine say so in their
-`_notes`; the others are from the program only.
+Each map's `_notes` say what it was checked against. Ghostbusters LE and Game of Thrones
+LE were read on a running game; KISS LE, Whoa Nellie, Primus 1.03 and Can Crusher 1.01
+were checked by buffdriver against saved files and live memory of played games (pull
+request #212); the other four are from the program only.
 
 Transformers The Pin (1.0.18) is built on an older framework and has none of the
 tables below; these rules do not apply to it.
@@ -169,5 +171,13 @@ This was checked on Ghostbusters LE 1.17 (two saves from PinMAME's emulator: all
 adjustment, 190 audit and 14 high-score checks hold, every adjustment is inside its
 limits) and Game of Thrones LE 1.37 (a save from a machine that had been played: 158,
 206 and 17 checks hold, and the four audits and five high scores compared are the ones
-read from the game's memory). The chunk ids are the same on both. Not checked: a game
-with 32-byte high-score records, and what the other sections' chunks hold.
+read from the game's memory). The chunk ids are the same on both.
+
+buffdriver implemented the rule independently and ran it on saves of played games
+through these maps (pull request #212, 2026-12-16): KISS LE 1.41 (158, 200 and 9 checks
+hold), Can Crusher 1.01 and Whoa Nellie 1.55 (117, 99 and 5 each) and Primus 1.03 (119,
+99 and 5), and all 497 audit totals in the files equal the ones in the games' live
+memory. The last three keep 32-byte high-score records, so both record sizes are
+covered; the id of the 32-byte chunk was not reported. Not checked: adjustment and
+high-score values of those four against the service menu, and what the other sections'
+chunks hold.
